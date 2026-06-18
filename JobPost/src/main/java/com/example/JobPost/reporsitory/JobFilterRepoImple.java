@@ -30,11 +30,12 @@ public class JobFilterRepoImple implements JobFilterRepository {
     public List<Post> findByExperience(int exp) {
         return List.of();
     }
+    MongoDatabase mongoDatabase=client.getDatabase("MongoDB");
+    MongoCollection<Document> mongoCollection=mongoDatabase.getCollection("JobPost");
 
     @Override
     public List<Post> findByJobTitle(String title) {
-        MongoDatabase mongoDatabase=client.getDatabase("MongoDB");
-        MongoCollection<Document> mongoCollection=mongoDatabase.getCollection("JobPost");
+
         final List<Post> posts=new ArrayList<>();
         AggregateIterable<Document> list = mongoCollection.aggregate((Arrays.asList(new Document("$search",
                 new Document("text",
