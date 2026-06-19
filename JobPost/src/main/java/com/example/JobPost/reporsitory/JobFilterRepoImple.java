@@ -44,10 +44,10 @@ public class JobFilterRepoImple implements JobFilterRepository {
         MongoCollection<Document> mongoCollection=mongoDatabase.getCollection("JobPost");
         List<Post> posts=new ArrayList<>();
 
-        AggregateIterable<Document> list =mongoCollection.aggregate( Arrays.asList(new Document("$search",
-                new Document("text",
-                        new Document("query", exp)
-                                .append("path", "experience")))));
+        AggregateIterable<Document> list =mongoCollection.aggregate( Arrays.asList(new Document("$match",
+
+                        new Document("experience", exp)
+        )));
 
         list.forEach(doc->posts.add(mongoConverter.read(Post.class,doc)));
         return posts;
