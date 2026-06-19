@@ -35,4 +35,15 @@ public class JobController {
     {
         return jobFilterRepository.findBySkills(skills);
     }
+    @GetMapping("/byTitle/{title}")
+    public List<Post> getbyTitle(@PathVariable String title)
+    {
+        return jobFilterRepository.findByJobTitle(title);
+    }
+
+    @GetMapping("/byexp/{experience}")
+    public List<Post> getbyExp(@PathVariable int experience)
+    {
+        return jobFilterRepository.findByJobExperience(experience);
+    }
 }
